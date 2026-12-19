@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuários{% endblock %}
+
+{% block content %}
+<section class="secao">
+  <div class="container">
+    <div class="topo-pagina">
+      <div>
+        <h1>Usuários</h1>
+        <p>Pessoas que participam dos testes do dispositivo.</p>
+      </div>
+      <a class="btn btn-azul" href="{{ url_for('usuario.novo') }}">Novo usuário</a>
+    </div>
+
+    {% if usuarios %}
+    <div class="tabela-wrap"><table class="tabela">
+      <tr><th>Nome</th><th>Idade</th><th>Condição</th><th>Cadastro</th><th>Ações</th></tr>
+      {% for u in usuarios %}
+      <tr>
+        <td>{{ u.nome }}</td>
+        <td>{{ u.idade }}</td>
+        <td>{{ u.condicao }}</td>
+        <td>{{ u.data_cadastro.strftime('%d/%m/%Y') }}</td>
+        <td>
+          <form class="form-inline" method="post" action="{{ url_for('usuario.excluir', id=u.id) }}">
+            <button type="submit" class="btn btn-perigo" onclick="return confirm('Excluir este usuário?')">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table></div>
+    {% else %}
+    <div class="card vazio">
+      <h2>Nenhum usuário cadastrado</h2>
+      <p>Cadastre o primeiro usuário para registrar avaliações.</p>
+      <a class="btn btn-azul" href="{{ url_for('usuario.novo') }}">Novo usuário</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

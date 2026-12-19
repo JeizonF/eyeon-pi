@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Resumo{% endblock %}
+
+{% block content %}
+<section class="secao">
+  <div class="container">
+    <div class="topo-pagina">
+      <div>
+        <h1>Resumo dos testes</h1>
+        <p>Os tipos de teste com menor assertividade aparecem primeiro: são os que mais precisam de melhoria.</p>
+      </div>
+      <a class="btn btn-azul" href="{{ url_for('avaliacao.nova') }}">Nova avaliação</a>
+    </div>
+
+    <div class="grid-resumo">
+      <div class="card">
+        <h2>Assertividade por tipo de teste</h2>
+        {% if por_tipo %}
+        <div class="tabela-wrap"><table class="tabela">
+          <tr><th>Tipo</th><th>Avaliações</th><th>Assertividade</th></tr>
+          {% for l in por_tipo %}
+          <tr>
+            <td>{{ l.tipo }}</td>
+            <td>{{ l.qtd }}</td>
+            <td>
+              {{ l.assertividade }}%
+              <div class="barra {{ 'baixa' if l.assertividade < 70 }}"><span style="width: {{ l.assertividade }}%"></span></div>
+            </td>
+          </tr>
+          {% endfor %}
+        </table></div>
+        {% else %}
+        <p class="vazio">Nenhuma avaliação cadastrada.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Avaliações por usuário</h2>
+        <div class="tabela-wrap"><table class="tabela">
+          <tr><th>Usuário</th><th>Quantidade</th></tr>
+          {% for nome, qtd in por_usuario %}
+          <tr><td>{{ nome }}</td><td>{{ qtd }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">Nenhum usuário cadastrado.</td></tr>
+          {% endfor %}
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

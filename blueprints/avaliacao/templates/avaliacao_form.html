@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<section class="container auth-wrap">
+  <div class="card auth-card form-largo">
+    <h1>{{ titulo }}</h1>
+    <p class="sub">Registre o resultado de uma sessão de teste do dispositivo.</p>
+
+    <form method="post" action="{{ acao }}">
+      <div class="campo">
+        <label for="usuario_id">Usuário</label>
+        <select id="usuario_id" name="usuario_id">
+          <option value="">Selecione...</option>
+          {% for u in usuarios %}
+          <option value="{{ u.id }}" {{ 'selected' if form.get('usuario_id') == u.id|string }}>{{ u.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="campo">
+        <label for="data_teste">Data do teste</label>
+        <input id="data_teste" name="data_teste" type="date" value="{{ form.get('data_teste', '') }}">
+      </div>
+      <div class="campo">
+        <label for="tipo_teste">Tipo de teste</label>
+        <select id="tipo_teste" name="tipo_teste">
+          <option value="">Selecione...</option>
+          {% for t in tipos %}
+          <option value="{{ t }}" {{ 'selected' if form.get('tipo_teste') == t }}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="campo">
+        <label for="total_tentativas">Total de tentativas</label>
+        <input id="total_tentativas" name="total_tentativas" type="text" value="{{ form.get('total_tentativas', '') }}">
+      </div>
+      <div class="campo">
+        <label for="acertos">Acertos</label>
+        <input id="acertos" name="acertos" type="text" value="{{ form.get('acertos', '') }}">
+      </div>
+      <div class="campo">
+        <label for="observacoes">Observações (o que falhou)</label>
+        <textarea id="observacoes" name="observacoes" rows="3">{{ form.get('observacoes', '') }}</textarea>
+      </div>
+      <div class="campo">
+        <label for="sugestao_melhoria">Sugestão de melhoria</label>
+        <textarea id="sugestao_melhoria" name="sugestao_melhoria" rows="3">{{ form.get('sugestao_melhoria', '') }}</textarea>
+      </div>
+
+      <div class="form-acoes">
+        <a class="btn btn-contorno" href="{{ url_for('avaliacao.listar') }}">Cancelar</a>
+        <button type="submit" class="btn btn-azul">Salvar</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Avaliações{% endblock %}
+
+{% block content %}
+<section class="secao">
+  <div class="container">
+    <div class="topo-pagina">
+      <div>
+        <h1>Avaliações</h1>
+        <p>Cada avaliação registra uma sessão de teste: acertos, o que falhou e como melhorar.</p>
+      </div>
+      <a class="btn btn-azul" href="{{ url_for('avaliacao.nova') }}">Nova avaliação</a>
+    </div>
+
+    <form class="filtro" method="get" action="{{ url_for('avaliacao.listar') }}">
+      <div class="campo">
+        <label for="usuario_id">Usuário</label>
+        <select id="usuario_id" name="usuario_id">
+          <option value="">Todos</option>
+          {% for u in usuarios %}
+          <option value="{{ u.id }}" {{ 'selected' if filtro.usuario_id == u.id|string }}>{{ u.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="campo">
+        <label for="tipo">Tipo de teste</label>
+        <select id="tipo" name="tipo">
+          <option value="">Todos</option>
+          {% for t in tipos %}
+          <option value="{{ t }}" {{ 'selected' if filtro.tipo == t }}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-azul">Filtrar</button>
+    </form>
+
+    {% if avaliacoes %}
+    <p class="contagem">{{ avaliacoes|length }} avaliação(ões) encontrada(s)</p>
+    <div class="tabela-wrap"><table class="tabela">
+      <tr><th>Data</th><th>Usuário</th><th>Teste</th><th>Acertos</th><th>Assertividade</th><th>Observações</th><th>Sugestão de melhoria</th><th>Ações</th></tr>
+      {% for a in avaliacoes %}
+      <tr>
+        <td>{{ a.data_teste.strftime('%d/%m/%Y') }}</td>
+        <td>{{ a.usuario.nome }}</td>
+        <td><span class="tag">{{ a.tipo_teste }}</span></td>
+        <td>{{ a.acertos }}/{{ a.total_tentativas }}</td>
+        <td>{{ a.assertividade }}%</td>
+        <td>{{ a.observacoes }}</td>
+        <td>{{ a.sugestao_melhoria }}</td>
+        <td>
+          <a class="btn btn-contorno btn-sm" href="{{ url_for('avaliacao.editar', id=a.id) }}">Editar</a>
+          <form class="form-inline" method="post" action="{{ url_for('avaliacao.excluir', id=a.id) }}">
+            <button type="submit" class="btn btn-perigo" onclick="return confirm('Excluir esta avaliação?')">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table></div>
+    {% else %}
+    <div class="card vazio">
+      <h2>Nenhuma avaliação encontrada</h2>
+      <p>Tente outro filtro ou cadastre uma nova avaliação.</p>
+      <a class="btn btn-azul" href="{{ url_for('avaliacao.listar') }}">Ver todas</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

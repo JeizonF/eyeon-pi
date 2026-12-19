@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Resumo{% endblock %} | EyeOn Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/eyeon.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+{% block navbar %}
+<header class="navbar">
+  <div class="container navbar-in">
+    <a href="{{ url_for('resumo.index') }}" class="logo"><span class="logo-marca">👁</span>EyeOn Lab</a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="{{ url_for('resumo.index') }}">Resumo</a>
+      <a href="{{ url_for('usuario.listar') }}">Usuários</a>
+      <a href="{{ url_for('avaliacao.listar') }}">Avaliações</a>
+    </nav>
+  </div>
+</header>
+{% endblock %}
+
+<main>
+  {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+    <div class="container">
+      {% for categoria, texto in mensagens %}
+        <div class="flash flash-{{ categoria }}" role="status">{{ texto }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+{% block footer %}
+<footer class="footer">
+  <div class="container footer-fim">© 2026 EyeOn Lab — registro de testes do dispositivo EyeOn (projeto integrador).</div>
+</footer>
+{% endblock %}
+
+{% block scripts %}{% endblock %}
+</body>
+</html>
